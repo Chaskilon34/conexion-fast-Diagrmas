@@ -1,0 +1,598 @@
+<html>
+<head>
+	<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel="stylesheet" href="report.css" type="text/css"/>
+	<title>Class Diagram - co.conexionfast</title>
+	<script type="text/javascript" src="report.js"></script>
+	<script type="text/javascript" src="link_popup.js"></script>
+	<script type="text/javascript" src="tooltip.js"></script>
+</head>
+<body style="margin-left: 10px; margin-right: 10px; margin-top: 10px; margin-bottom: 10px;" onload="initPage();initDiagram();initGridDiagram();">
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_top">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_bottom">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_left">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_right">
+	</div>
+	<canvas width="100" style="position:absolute; z-index:2; visibility:hidden" id="spotlight_c" height="100">
+	</canvas>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesTop">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesRight">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute;z-index:4;visibility:hidden" id="linkPopupMenuLayer">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="linkPopupMenuTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="referenceIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Ref.gif" style="border:none" onclick="movePopupPositionToReferenceIconPosition();resetPopupForReference();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="subdiagramIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Subdiagram.gif" style="border:none" onclick="movePopupPositionToSubdiagramIconPosition();resetPopupForSubdiagram();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="transitorIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Transitor.gif" style="border:none" onclick="movePopupPositionToTransitorIconPosition();resetPopupForTransitor();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="documentationIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="HeaderText">
+		base de datos	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="HeaderLine1">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine2">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine3">
+			</td>
+		</tr>
+	</table>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="referencedBys">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="referencedBysTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="vplink">
+		<table border="1" cellpadding="0" cellspacing="0" bordercolor="#A9BFD3">
+			<tr>
+				<td>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0">
+						<tr style="background:#DDDDDD">
+							<td style="font-size: 12px;" align="left">
+								<select onchange="vpLinkToggleName()" id="vplink-linkType">
+	<option value="Project Link">Project Link</option>
+	<option value="Page URL">Page URL</option>
+</select>
+							</td>
+							<td style="font-size: 12px;" align="right">
+								<input onclick="javascript: vpLinkToggleName()" id="vplink-checkbox" type="checkbox" />
+								<label for="vplink-checkbox">with Name</label>							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<textarea id="vplink-text" style="width: 348px; height: 60px; border-color: #7EADD9; outline: none;"></textarea>				</td>
+			</tr>
+		</table>
+	</div>
+	<p>
+<a href="Package_W33bdEWFYEDKHxEH.html" class="PageParentTitle">co : Package</a><span class="PageParentTitle">&nbsp;.&nbsp;</span><a href="Package_B33bdEWFYEDKHxEP.html" class="PageParentTitle">conexionfast : Package</a>	</p>
+	<p class="PageTitle">
+		<span id="PageTitleText">
+			Class Diagram - co.conexionfast		</span>
+<a onclick="javascript: showVpLink('Version 111Final Diagrama.vpp://diagram/R1Hi9EWFYEDKHx1f', 'co.conexionfast\nVersion 111Final Diagrama.vpp://diagram/R1Hi9EWFYEDKHx1f', 'co.conexionfast', this); return false;" style="padding-left: 16px; font-size: 12px" href="#"><img src="../images/icons/link.png" border="0"> link</a>	</p>
+	<div style="position: relative; padding-bottom: 20px;">
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: absolute; top: 0; left: 0; z-index: 20;" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),hideLinkPopup(),hideReferencedBys();">
+			<tr>
+				<td>
+<span class="TableContent">Jump to:</span>					<select id="SelectShape" class="TableContent" onChange="scrollWin('diagram', this.value);hideLinkPopup();showSpotLight('diagram', this.value)">
+<option value="">Please select a model element</option>
+<option value="shape|2842.0|226.0|142.0|143.0|Class_1wuC9EWFYEDKHxif.html|Class_1wuC9EWFYEDKHxif.html|ZfHi9EWFYEDKHx17" id="optionZfHi9EWFYEDKHx17">CategoriaService : Class</option>
+<option value="shape|2855.0|80.0|134.0|68.0|Class_LwuC9EWFYEDKHxix.html|Class_LwuC9EWFYEDKHxix.html|5fHi9EWFYEDKHx19" id="option5fHi9EWFYEDKHx19">ChatService : Class</option>
+<option value="shape|3830.0|109.0|112.0|68.0|Class_HwuC9EWFYEDKHxi5.html|Class_HwuC9EWFYEDKHxi5.html|FfHi9EWFYEDKHx1_" id="optionFfHi9EWFYEDKHx1_">ClienteService : Class</option>
+<option value="shape|3809.0|651.0|153.0|83.0|Class_3wuC9EWFYEDKHxjB.html|Class_3wuC9EWFYEDKHxjB.html|lfHi9EWFYEDKHx2B" id="optionlfHi9EWFYEDKHx2B">DetalleReservaService : Class</option>
+<option value="shape|2864.0|507.0|136.0|83.0|Class_fwuC9EWFYEDKHxjL.html|Class_fwuC9EWFYEDKHxjL.html|VfHi9EWFYEDKHx2D" id="optionVfHi9EWFYEDKHx2D">InventarioService : Class</option>
+<option value="shape|3094.0|127.0|136.0|68.0|Class_IIuC9EWFYEDKHxjV.html|Class_IIuC9EWFYEDKHxjV.html|NfHi9EWFYEDKHx2F" id="optionNfHi9EWFYEDKHx2F">MensajeService : Class</option>
+<option value="shape|3334.0|127.0|193.0|98.0|Class_EIuC9EWFYEDKHxjd.html|Class_EIuC9EWFYEDKHxjd.html|tfHi9EWFYEDKHx2H" id="optiontfHi9EWFYEDKHx2H">NotificacionService : Class</option>
+<option value="shape|3514.0|477.0|155.0|158.0|Class_MIuC9EWFYEDKHxjp.html|Class_MIuC9EWFYEDKHxjp.html|dfHi9EWFYEDKHx2J" id="optiondfHi9EWFYEDKHx2J">ProveedorService : Class</option>
+<option value="shape|3107.0|464.0|157.0|158.0|Class_KIuC9EWFYEDKHxj9.html|Class_KIuC9EWFYEDKHxj9.html|9fHi9EWFYEDKHx2L" id="option9fHi9EWFYEDKHx2L">RepuestoService : Class</option>
+<option value="shape|3370.0|281.0|123.0|98.0|Class_WIuC9EWFYEDKHxkR.html|Class_WIuC9EWFYEDKHxkR.html|jfHi9EWFYEDKHx2N" id="optionjfHi9EWFYEDKHx2N">ReservaService : Class</option>
+<option value="shape|2790.0|31.0|1183.0|713.0|Package_VwuC9EWFYEDKHxie.html|Package_VwuC9EWFYEDKHxie.html|LfHi9EWFYEDKHx2R" id="optionLfHi9EWFYEDKHx2R">services : Package</option>
+<option value="shape|1863.0|791.0|274.0|312.0|Class_R33bdEWFYEDKHxER.html|Class_R33bdEWFYEDKHxER.html|Mwvi9EWFYEDKHx5a" id="optionMwvi9EWFYEDKHx5a">Categoria2 : Class</option>
+<option value="shape|826.0|561.0|296.0|267.0|Class_L33bdEWFYEDKHxFB.html|Class_L33bdEWFYEDKHxFB.html|gwvi9EWFYEDKHx5X" id="optiongwvi9EWFYEDKHx5X">Chat2 : Class</option>
+<option value="shape|763.0|1228.0|422.0|132.0|Class__33bdEWFYEDKHxFl.html|Class__33bdEWFYEDKHxFl.html|rQvi9EWFYEDKHx5U" id="optionrQvi9EWFYEDKHx5U">Cliente2 : Class</option>
+<option value="shape|1666.0|1228.0|244.0|267.0|Class_EP3bdEWFYEDKHxF_.html|Class_EP3bdEWFYEDKHxF_.html|VQvi9EWFYEDKHx5R" id="optionVQvi9EWFYEDKHx5R">DetalleReserva2 : Class</option>
+<option value="shape|2346.0|938.0|256.0|312.0|Class_6P3bdEWFYEDKHxGn.html|Class_6P3bdEWFYEDKHxGn.html|BQvi9EWFYEDKHx5O" id="optionBQvi9EWFYEDKHx5O">Inventario2 : Class</option>
+<option value="shape|320.0|561.0|205.0|267.0|Class_VP3bdEWFYEDKHxHX.html|Class_VP3bdEWFYEDKHxHX.html|aQvi9EWFYEDKHx5L" id="optionaQvi9EWFYEDKHx5L">Mensaje2 : Class</option>
+<option value="shape|806.0|211.0|333.0|267.0|Class_Qv3bdEWFYEDKHxJG.html|Class_Qv3bdEWFYEDKHxJG.html|MQvi9EWFYEDKHx5I" id="optionMQvi9EWFYEDKHx5I">Notificacion2 : Class</option>
+<option value="shape|2166.0|478.0|439.0|267.0|Class_Sv3bdEWFYEDKHxJy.html|Class_Sv3bdEWFYEDKHxJy.html|gQvi9EWFYEDKHx5F" id="optiongQvi9EWFYEDKHx5F">Proveedor2 : Class</option>
+<option value="shape|2063.0|1205.0|273.0|267.0|Class_Rv3bdEWFYEDKHxKk.html|Class_Rv3bdEWFYEDKHxKk.html|Hgvi9EWFYEDKHx5C" id="optionHgvi9EWFYEDKHx5C">Repuesto2 : Class</option>
+<option value="shape|1293.0|1138.0|257.0|312.0|Class_dv3bdEWFYEDKHxLO.html|Class_dv3bdEWFYEDKHxLO.html|tgvi9EWFYEDKHx4_" id="optiontgvi9EWFYEDKHx4_">Reserva2 : Class</option>
+<option value="shape|183.0|1161.0|426.0|267.0|Class_Af3bdEWFYEDKHxL8.html|Class_Af3bdEWFYEDKHxL8.html|xgvi9EWFYEDKHx48" id="optionxgvi9EWFYEDKHx48">Usuario2 : Class</option>
+<option value="shape|0.0|2.0|2690.0|1570.0|Package_IAuC9EWFYEDKHxa3.html|Package_IAuC9EWFYEDKHxa3.html|zfHi9EWFYEDKHx2P" id="optionzfHi9EWFYEDKHx2P">entity : Package</option>
+</select>				</td>
+			</tr>
+		</table>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: relative; top: 24;">
+			<tr>
+				<td>
+					<img id="diagram" src="../images/coconexionfast.png" usemap="#diagram_map" class="Image" width="3977" height="1577"/>
+					<map name="diagram_map">
+<area imageId="diagram" coords="1268.0, 85.0, 1268.0, 88.0, 1265.0, 88.0, 1265.0, 102.0, 1268.0, 102.0, 1268.0, 554.1954, 1268.0, 554.1954, 1111.0, 556.0, 1111.0, 561.0, 1122.0, 561.0, 1122.0, 569.87354, 1122.0, 569.87354, 1268.0, 568.1954, 1268.0, 568.1954, 1268.0, 571.0, 1282.0, 571.0, 1282.0, 568.0345, 1282.0, 568.0345, 1285.0, 568.0, 1285.0, 554.0, 1282.0, 554.0345, 1282.0, 554.0345, 1282.0, 102.0, 2855.0, 102.0, 2855.0, 88.0, 1282.0, 88.0, 1282.0, 85.0" coords2="1268.0, 85.0, 1268.0, 88.0, 1265.0, 88.0, 1265.0, 102.0, 1268.0, 102.0, 1268.0, 554.1954, 1268.0, 554.1954, 1111.0, 556.0, 1111.0, 561.0, 1122.0, 561.0, 1122.0, 569.87354, 1122.0, 569.87354, 1268.0, 568.1954, 1268.0, 568.1954, 1268.0, 571.0, 1282.0, 571.0, 1282.0, 568.0345, 1282.0, 568.0345, 1285.0, 568.0, 1285.0, 554.0, 1282.0, 554.0345, 1282.0, 554.0345, 1282.0, 102.0, 2855.0, 102.0, 2855.0, 88.0, 1282.0, 88.0, 1282.0, 85.0" shape="poly" alt=":Dependency" id="areadiagram_map_EVHS9EWFYEDKHx9o_default" href="Dependency_flHS9EWFYEDKHx9n.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="967.96173, 828.0, 966.04785, 1228.0, 980.04785, 1228.0, 981.96173, 828.0" coords2="967.96173, 828.0, 966.04785, 1228.0, 980.04785, 1228.0, 981.96173, 828.0" shape="poly" alt=":Association" id="areadiagram_map_Jovi9EWFYEDKHx6U_default" href="Association_bRYPdEWFYEDKHxVt.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="3724.0, 133.0, 3723.9565, 136.0, 3721.0, 136.0, 3721.0, 150.0, 3723.7542, 150.0, 3704.2893, 1496.0, 3704.0, 1496.0, 3704.0, 1532.8408, 3704.0, 1532.8408, 1175.1914, 1509.161, 1175.1914, 1509.161, 1176.8864, 1360.0, 1162.8864, 1360.0, 1161.1929, 1509.0299, 1161.1929, 1509.0299, 1158.0, 1509.0, 1158.0, 1523.0, 1161.0338, 1523.0284, 1161.0338, 1523.0284, 1161.0, 1526.0, 1175.0, 1526.0, 1175.0322, 1523.1595, 1175.0322, 1523.1595, 3704.0, 1546.8408, 3704.0, 1546.8408, 3704.0, 1550.0, 3718.0, 1550.0, 3718.0, 1546.9719, 3718.0, 1546.9719, 3721.0, 1547.0, 3721.0, 1533.0, 3718.0, 1532.9719, 3718.0, 1532.9719, 3718.0, 1516.0, 3737.7542, 150.0, 3830.0, 150.0, 3830.0, 136.0, 3737.9565, 136.0, 3738.0, 133.0" coords2="3724.0, 133.0, 3723.9565, 136.0, 3721.0, 136.0, 3721.0, 150.0, 3723.7542, 150.0, 3704.2893, 1496.0, 3704.0, 1496.0, 3704.0, 1532.8408, 3704.0, 1532.8408, 1175.1914, 1509.161, 1175.1914, 1509.161, 1176.8864, 1360.0, 1162.8864, 1360.0, 1161.1929, 1509.0299, 1161.1929, 1509.0299, 1158.0, 1509.0, 1158.0, 1523.0, 1161.0338, 1523.0284, 1161.0338, 1523.0284, 1161.0, 1526.0, 1175.0, 1526.0, 1175.0322, 1523.1595, 1175.0322, 1523.1595, 3704.0, 1546.8408, 3704.0, 1546.8408, 3704.0, 1550.0, 3718.0, 1550.0, 3718.0, 1546.9719, 3718.0, 1546.9719, 3721.0, 1547.0, 3721.0, 1533.0, 3718.0, 1532.9719, 3718.0, 1532.9719, 3718.0, 1516.0, 3737.7542, 150.0, 3830.0, 150.0, 3830.0, 136.0, 3737.9565, 136.0, 3738.0, 133.0" shape="poly" alt=":Dependency" id="areadiagram_map_Nc5y9EWFYEDKHx_Y_default" href="Dependency_Jc5y9EWFYEDKHx_X.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="3822.0, 734.0, 3822.0, 1498.9108, 3822.0, 1498.9108, 3822.0, 1498.9108, 3822.0, 1498.9108, 1910.0, 1488.8716, 1910.0, 1488.8716, 1910.0, 1495.0, 1744.0, 1495.0, 1744.0, 1502.0, 3822.0, 1512.9108, 3822.0, 1512.9108, 3822.0, 1516.0, 3836.0, 1516.0, 3836.0, 1512.9843, 3836.0, 1512.9843, 3839.0, 1513.0, 3839.0, 1499.0, 3836.0, 1498.9843, 3836.0, 1498.9843, 3836.0, 734.0" coords2="3822.0, 734.0, 3822.0, 1498.9108, 3822.0, 1498.9108, 3822.0, 1498.9108, 3822.0, 1498.9108, 1910.0, 1488.8716, 1910.0, 1488.8716, 1910.0, 1495.0, 1744.0, 1495.0, 1744.0, 1502.0, 3822.0, 1512.9108, 3822.0, 1512.9108, 3822.0, 1516.0, 3836.0, 1516.0, 3836.0, 1512.9843, 3836.0, 1512.9843, 3839.0, 1513.0, 3839.0, 1499.0, 3836.0, 1498.9843, 3836.0, 1498.9843, 3836.0, 734.0" shape="poly" alt=":Dependency" id="areadiagram_map_fV1y9EWFYEDKHx_n_default" href="Dependency_LV1y9EWFYEDKHx_m.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2346.0, 983.03046, 2137.0, 983.93915, 2137.0, 983.93915, 2137.0, 997.93915, 2137.0, 997.93915, 2346.0, 997.03046, 2346.0, 997.03046, 2346.0, 983.03046" coords2="2346.0, 983.03046, 2137.0, 983.93915, 2137.0, 983.93915, 2137.0, 997.93915, 2137.0, 997.93915, 2346.0, 997.03046, 2346.0, 997.03046, 2346.0, 983.03046" shape="poly" alt=":Association" id="areadiagram_map_3ovi9EWFYEDKHx6c_default" href="Association_T4rvdEWFYEDKHxWs.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2921.0, 590.0, 2921.0, 1094.0, 2602.0, 1094.0, 2602.0, 1108.0, 2921.0, 1108.0, 2921.0, 1111.0, 2935.0, 1111.0, 2935.0, 1108.0, 2938.0, 1108.0, 2938.0, 1094.0, 2935.0, 1094.0, 2935.0, 590.0" coords2="2921.0, 590.0, 2921.0, 1094.0, 2602.0, 1094.0, 2602.0, 1108.0, 2921.0, 1108.0, 2921.0, 1111.0, 2935.0, 1111.0, 2935.0, 1108.0, 2938.0, 1108.0, 2938.0, 1094.0, 2935.0, 1094.0, 2935.0, 590.0" shape="poly" alt=":Dependency" id="areadiagram_map_go_S9EWFYEDKHx9w_default" href="Dependency_HI_S9EWFYEDKHx9v.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="525.0, 678.0, 525.0, 692.0, 826.0, 692.0, 826.0, 678.0" coords2="525.0, 678.0, 525.0, 692.0, 826.0, 692.0, 826.0, 678.0" shape="poly" alt=":Association" id="areadiagram_map_JIvi9EWFYEDKHx6A_default" href="Association_dCLXdEWFYEDKHxUK.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="387.0, 150.0, 387.01428, 153.0, 384.0, 153.0, 384.0, 167.0, 387.08096, 167.0, 388.95715, 561.0, 402.95715, 561.0, 401.08096, 167.0, 3094.0, 167.0, 3094.0, 153.0, 401.01428, 153.0, 401.0, 150.0" coords2="387.0, 150.0, 387.01428, 153.0, 384.0, 153.0, 384.0, 167.0, 387.08096, 167.0, 388.95715, 561.0, 402.95715, 561.0, 401.08096, 167.0, 3094.0, 167.0, 3094.0, 153.0, 401.01428, 153.0, 401.0, 150.0" shape="poly" alt=":Dependency" id="areadiagram_map_zE.y9EWFYEDKHx.6_default" href="Dependency_1E_y9EWFYEDKHx_5.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="963.1177, 478.0, 963.9314, 561.0, 977.9314, 561.0, 977.1177, 478.0" coords2="963.1177, 478.0, 963.9314, 561.0, 977.9314, 561.0, 977.1177, 478.0" shape="poly" alt=":Association" id="areadiagram_map_6wvi9EWFYEDKHx5d_default" href="Association_Rf3bdEWFYEDKHxNb.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="3334.0, 203.0149, 1130.0, 206.0, 1130.0, 211.0, 1139.0, 211.0, 1139.0, 219.98781, 1139.0, 219.98781, 3334.0, 217.0149, 3334.0, 217.0149, 3334.0, 203.0149" coords2="3334.0, 203.0149, 1130.0, 206.0, 1130.0, 211.0, 1139.0, 211.0, 1139.0, 219.98781, 1139.0, 219.98781, 3334.0, 217.0149, 3334.0, 217.0149, 3334.0, 203.0149" shape="poly" alt=":Dependency" id="areadiagram_map_IKKy9EWFYEDKHx.b_default" href="Dependency_nyKy9EWFYEDKHx_a.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2463.0469, 745.0, 2463.9531, 938.0, 2477.9531, 938.0, 2477.0469, 745.0" coords2="2463.0469, 745.0, 2463.9531, 938.0, 2477.9531, 938.0, 2477.0469, 745.0" shape="poly" alt=":Association" id="areadiagram_map_bIvi9EWFYEDKHx6F_default" href="Association__xQ3dEWFYEDKHxUc.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1122.0, 638.0, 1122.0, 652.0, 2166.0, 652.0, 2166.0, 638.0" coords2="1122.0, 638.0, 1122.0, 652.0, 2166.0, 652.0, 2166.0, 638.0" shape="poly" alt=":Association" id="areadiagram_map_Vovi9EWFYEDKHx6X_default" href="Association_8z0PdEWFYEDKHxWB.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="3599.0, 388.0, 3599.0, 391.16617, 3599.0, 391.16617, 2610.063, 400.83322, 2610.063, 400.83322, 2610.0, 398.0, 2596.0, 398.0, 2596.066, 400.97003, 2596.066, 400.97003, 2593.0, 401.0, 2593.0, 415.0, 2596.377, 414.96698, 2596.377, 414.96698, 2596.377, 414.96698, 2596.377, 414.96698, 2596.377, 414.96698, 2596.377, 414.96698, 2596.377, 414.96698, 2596.377, 414.96698, 2597.7778, 478.0, 2605.0, 478.0, 2605.0, 488.0, 2612.0, 488.0, 2610.374, 414.83017, 2610.374, 414.83017, 3599.0, 405.16617, 3599.0, 405.16617, 3599.0, 477.0, 3613.0, 477.0, 3613.0, 405.02933, 3613.0, 405.02933, 3616.0, 405.0, 3616.0, 391.0, 3613.0, 391.02933, 3613.0, 391.02933, 3613.0, 388.0" coords2="3599.0, 388.0, 3599.0, 391.16617, 3599.0, 391.16617, 2610.063, 400.83322, 2610.063, 400.83322, 2610.0, 398.0, 2596.0, 398.0, 2596.066, 400.97003, 2596.066, 400.97003, 2593.0, 401.0, 2593.0, 415.0, 2596.377, 414.96698, 2596.377, 414.96698, 2596.377, 414.96698, 2596.377, 414.96698, 2596.377, 414.96698, 2596.377, 414.96698, 2596.377, 414.96698, 2596.377, 414.96698, 2597.7778, 478.0, 2605.0, 478.0, 2605.0, 488.0, 2612.0, 488.0, 2610.374, 414.83017, 2610.374, 414.83017, 3599.0, 405.16617, 3599.0, 405.16617, 3599.0, 477.0, 3613.0, 477.0, 3613.0, 405.02933, 3613.0, 405.02933, 3616.0, 405.0, 3616.0, 391.0, 3613.0, 391.02933, 3613.0, 391.02933, 3613.0, 388.0" shape="poly" alt=":Dependency" id="areadiagram_map_14Ry9EWFYEDKHx_J_default" href="Dependency_x4Ry9EWFYEDKHx_I.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1910.0, 1271.0, 1910.0, 1285.0, 2063.0, 1285.0, 2063.0, 1271.0" coords2="1910.0, 1271.0, 1910.0, 1285.0, 2063.0, 1285.0, 2063.0, 1271.0" shape="poly" alt=":Association" id="areadiagram_map_Fwvi9EWFYEDKHx5m_default" href="Association_zf3bdEWFYEDKHxOL.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2137.0, 1093.0, 2137.0, 1103.0, 2129.0, 1103.0, 2129.0, 1205.0, 2143.0, 1205.0, 2143.0, 1093.0" coords2="2137.0, 1093.0, 2137.0, 1103.0, 2129.0, 1103.0, 2129.0, 1205.0, 2143.0, 1205.0, 2143.0, 1093.0" shape="poly" alt=":Association" id="areadiagram_map_Iovi9EWFYEDKHx6K_default" href="Association_Dxy3dEWFYEDKHxUu.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="3241.0, 622.0, 3241.0, 1369.0, 2336.0, 1369.0, 2336.0, 1383.0, 3241.0, 1383.0, 3241.0, 1386.0, 3255.0, 1386.0, 3255.0, 1383.0, 3258.0, 1383.0, 3258.0, 1369.0, 3255.0, 1369.0, 3255.0, 622.0" coords2="3241.0, 622.0, 3241.0, 1369.0, 2336.0, 1369.0, 2336.0, 1383.0, 3241.0, 1383.0, 3241.0, 1386.0, 3255.0, 1386.0, 3255.0, 1383.0, 3258.0, 1383.0, 3258.0, 1369.0, 3255.0, 1369.0, 3255.0, 622.0" shape="poly" alt=":Dependency" id="areadiagram_map_DSwy9EWFYEDKHx90_default" href="Dependency_5Swy9EWFYEDKHx9z.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1418.0, 733.0, 1418.0, 736.0, 1122.0, 736.0, 1122.0, 750.0, 1418.0, 750.0, 1418.0, 1138.0, 1432.0, 1138.0, 1432.0, 750.0, 1435.0, 750.0, 1435.0, 736.0, 1432.0, 736.0, 1432.0, 733.0" coords2="1418.0, 733.0, 1418.0, 736.0, 1122.0, 736.0, 1122.0, 750.0, 1418.0, 750.0, 1418.0, 1138.0, 1432.0, 1138.0, 1432.0, 750.0, 1435.0, 750.0, 1435.0, 736.0, 1432.0, 736.0, 1432.0, 733.0" shape="poly" alt=":Association" id="areadiagram_map_YIvi9EWFYEDKHx51_default" href="Association_a_3bdEWFYEDKHxO_.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1550.0, 1294.0, 1550.0, 1308.0, 1666.0, 1308.0, 1666.0, 1294.0" coords2="1550.0, 1294.0, 1550.0, 1308.0, 1666.0, 1308.0, 1666.0, 1294.0" shape="poly" alt=":Association" id="areadiagram_map_aIvi9EWFYEDKHx57_default" href="Association_zOpXdEWFYEDKHxTs.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1185.0, 1294.0, 1185.0, 1308.0, 1293.0, 1308.0, 1293.0, 1294.0" coords2="1185.0, 1294.0, 1185.0, 1308.0, 1293.0, 1308.0, 1293.0, 1294.0" shape="poly" alt=":Association" id="areadiagram_map_Kovi9EWFYEDKHx6P_default" href="Association_27Z3dEWFYEDKHxVV.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="3370.0, 371.06506, 1428.0076, 386.86166, 1428.0076, 386.86166, 1428.0, 384.0, 1414.0, 384.0, 1414.0078, 386.97552, 1414.0078, 386.97552, 1411.0, 387.0, 1411.0, 401.0, 1414.0446, 400.97522, 1414.0446, 400.97522, 1415.979, 1138.0, 1429.979, 1138.0, 1428.0443, 400.86136, 1428.0443, 400.86136, 3378.0, 385.0, 3378.0, 379.0, 3370.0, 379.0, 3370.0, 371.06506" coords2="3370.0, 371.06506, 1428.0076, 386.86166, 1428.0076, 386.86166, 1428.0, 384.0, 1414.0, 384.0, 1414.0078, 386.97552, 1414.0078, 386.97552, 1411.0, 387.0, 1411.0, 401.0, 1414.0446, 400.97522, 1414.0446, 400.97522, 1415.979, 1138.0, 1429.979, 1138.0, 1428.0443, 400.86136, 1428.0443, 400.86136, 3378.0, 385.0, 3378.0, 379.0, 3370.0, 379.0, 3370.0, 371.06506" shape="poly" alt=":Dependency" id="areadiagram_map_Plky9EWFYEDKHx98_default" href="Dependency_jlky9EWFYEDKHx97.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="412.0, 828.0, 412.0, 1161.0, 426.0, 1161.0, 426.0, 828.0" coords2="412.0, 828.0, 412.0, 1161.0, 426.0, 1161.0, 426.0, 828.0" shape="poly" alt=":Association" id="areadiagram_map_Lwvi9EWFYEDKHx5s_default" href="Association_w_3bdEWFYEDKHxOh.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="609.0, 1294.0, 609.0, 1308.0, 763.0, 1308.0, 763.0, 1294.0" coords2="609.0, 1294.0, 609.0, 1308.0, 763.0, 1308.0, 763.0, 1294.0" shape="poly" alt=":Generalization" id="areadiagram_map_Jwvi9EWFYEDKHx5j_default" href="Generalization_5f3bdEWFYEDKHxNu.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="118.0, 103.0, 118.0, 106.0, 115.0, 106.0, 115.0, 120.0, 118.0, 120.0, 118.0, 1353.0, 115.0, 1353.0, 115.0, 1367.0, 118.0, 1367.0, 118.0, 1370.0, 132.0, 1370.0, 132.0, 1367.0, 183.0, 1367.0, 183.0, 1353.0, 132.0, 1353.0, 132.0, 120.0, 2408.0, 120.0, 2408.0, 478.0, 2422.0, 478.0, 2422.0, 120.0, 2425.0, 120.0, 2425.0, 106.0, 2422.0, 106.0, 2422.0, 103.0, 2408.0, 103.0, 2408.0, 106.0, 132.0, 106.0, 132.0, 103.0" coords2="118.0, 103.0, 118.0, 106.0, 115.0, 106.0, 115.0, 120.0, 118.0, 120.0, 118.0, 1353.0, 115.0, 1353.0, 115.0, 1367.0, 118.0, 1367.0, 118.0, 1370.0, 132.0, 1370.0, 132.0, 1367.0, 183.0, 1367.0, 183.0, 1353.0, 132.0, 1353.0, 132.0, 120.0, 2408.0, 120.0, 2408.0, 478.0, 2422.0, 478.0, 2422.0, 120.0, 2425.0, 120.0, 2425.0, 106.0, 2422.0, 106.0, 2422.0, 103.0, 2408.0, 103.0, 2408.0, 106.0, 132.0, 106.0, 132.0, 103.0" shape="poly" alt=":Generalization" id="areadiagram_map_QIvi9EWFYEDKHx5y_default" href="Generalization_E_3bdEWFYEDKHxOq.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1981.0, 298.0, 1981.012, 301.0, 1978.0, 301.0, 1978.0, 315.0, 1981.0676, 315.0, 1982.9602, 791.0, 1996.9602, 791.0, 1995.0676, 315.0, 2842.0, 315.0, 2842.0, 301.0, 1995.012, 301.0, 1995.0, 298.0" coords2="1981.0, 298.0, 1981.012, 301.0, 1978.0, 301.0, 1978.0, 315.0, 1981.0676, 315.0, 1982.9602, 791.0, 1996.9602, 791.0, 1995.0676, 315.0, 2842.0, 315.0, 2842.0, 301.0, 1995.012, 301.0, 1995.0, 298.0" shape="poly" alt=":Dependency" id="areadiagram_map_FB3S9EWFYEDKHx9s_default" href="Dependency_uB3S9EWFYEDKHx9r.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1863, 791, 2137, 1103" coords2="1863, 791, 2137, 1103" shape="rect" alt="Categoria2:Class" id="areadiagram_map_Mwvi9EWFYEDKHx5a_default" href="Class_R33bdEWFYEDKHxER.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="826, 561, 1122, 828" coords2="826, 561, 1122, 828" shape="rect" alt="Chat2:Class" id="areadiagram_map_gwvi9EWFYEDKHx5X_default" href="Class_L33bdEWFYEDKHxFB.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="763, 1228, 1185, 1360" coords2="763, 1228, 1185, 1360" shape="rect" alt="Cliente2:Class" id="areadiagram_map_rQvi9EWFYEDKHx5U_default" href="Class__33bdEWFYEDKHxFl.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1666, 1228, 1910, 1495" coords2="1666, 1228, 1910, 1495" shape="rect" alt="DetalleReserva2:Class" id="areadiagram_map_VQvi9EWFYEDKHx5R_default" href="Class_EP3bdEWFYEDKHxF_.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2346, 938, 2602, 1250" coords2="2346, 938, 2602, 1250" shape="rect" alt="Inventario2:Class" id="areadiagram_map_BQvi9EWFYEDKHx5O_default" href="Class_6P3bdEWFYEDKHxGn.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="320, 561, 525, 828" coords2="320, 561, 525, 828" shape="rect" alt="Mensaje2:Class" id="areadiagram_map_aQvi9EWFYEDKHx5L_default" href="Class_VP3bdEWFYEDKHxHX.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="806, 211, 1139, 478" coords2="806, 211, 1139, 478" shape="rect" alt="Notificacion2:Class" id="areadiagram_map_MQvi9EWFYEDKHx5I_default" href="Class_Qv3bdEWFYEDKHxJG.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2166, 478, 2605, 745" coords2="2166, 478, 2605, 745" shape="rect" alt="Proveedor2:Class" id="areadiagram_map_gQvi9EWFYEDKHx5F_default" href="Class_Sv3bdEWFYEDKHxJy.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2063, 1205, 2336, 1472" coords2="2063, 1205, 2336, 1472" shape="rect" alt="Repuesto2:Class" id="areadiagram_map_Hgvi9EWFYEDKHx5C_default" href="Class_Rv3bdEWFYEDKHxKk.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1293, 1138, 1550, 1450" coords2="1293, 1138, 1550, 1450" shape="rect" alt="Reserva2:Class" id="areadiagram_map_tgvi9EWFYEDKHx4__default" href="Class_dv3bdEWFYEDKHxLO.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="183, 1161, 609, 1428" coords2="183, 1161, 609, 1428" shape="rect" alt="Usuario2:Class" id="areadiagram_map_xgvi9EWFYEDKHx48_default" href="Class_Af3bdEWFYEDKHxL8.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2842, 226, 2984, 369" coords2="2842, 226, 2984, 369" shape="rect" alt="CategoriaService:Class" id="areadiagram_map_ZfHi9EWFYEDKHx17_default" href="Class_1wuC9EWFYEDKHxif.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2855, 80, 2989, 148" coords2="2855, 80, 2989, 148" shape="rect" alt="ChatService:Class" id="areadiagram_map_5fHi9EWFYEDKHx19_default" href="Class_LwuC9EWFYEDKHxix.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="3830, 109, 3942, 177" coords2="3830, 109, 3942, 177" shape="rect" alt="ClienteService:Class" id="areadiagram_map_FfHi9EWFYEDKHx1__default" href="Class_HwuC9EWFYEDKHxi5.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="3809, 651, 3962, 734" coords2="3809, 651, 3962, 734" shape="rect" alt="DetalleReservaService:Class" id="areadiagram_map_lfHi9EWFYEDKHx2B_default" href="Class_3wuC9EWFYEDKHxjB.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2864, 507, 3000, 590" coords2="2864, 507, 3000, 590" shape="rect" alt="InventarioService:Class" id="areadiagram_map_VfHi9EWFYEDKHx2D_default" href="Class_fwuC9EWFYEDKHxjL.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="3094, 127, 3230, 195" coords2="3094, 127, 3230, 195" shape="rect" alt="MensajeService:Class" id="areadiagram_map_NfHi9EWFYEDKHx2F_default" href="Class_IIuC9EWFYEDKHxjV.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="3334, 127, 3527, 225" coords2="3334, 127, 3527, 225" shape="rect" alt="NotificacionService:Class" id="areadiagram_map_tfHi9EWFYEDKHx2H_default" href="Class_EIuC9EWFYEDKHxjd.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="3514, 477, 3669, 635" coords2="3514, 477, 3669, 635" shape="rect" alt="ProveedorService:Class" id="areadiagram_map_dfHi9EWFYEDKHx2J_default" href="Class_MIuC9EWFYEDKHxjp.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="3107, 464, 3264, 622" coords2="3107, 464, 3264, 622" shape="rect" alt="RepuestoService:Class" id="areadiagram_map_9fHi9EWFYEDKHx2L_default" href="Class_KIuC9EWFYEDKHxj9.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="3370, 281, 3493, 379" coords2="3370, 281, 3493, 379" shape="rect" alt="ReservaService:Class" id="areadiagram_map_jfHi9EWFYEDKHx2N_default" href="Class_WIuC9EWFYEDKHxkR.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="0, 2, 2690, 1572" coords2="0, 2, 2690, 1572" shape="rect" alt="entity:Package" id="areadiagram_map_zfHi9EWFYEDKHx2P_default" href="Package_IAuC9EWFYEDKHxa3.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2790, 31, 3973, 744" coords2="2790, 31, 3973, 744" shape="rect" alt="services:Package" id="areadiagram_map_LfHi9EWFYEDKHx2R_default" href="Package_VwuC9EWFYEDKHxie.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+</map>
+				</td>
+			</tr>
+		</table>
+		<p>
+		</p>
+	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="Category">
+				Model Elements			</td>
+		</tr>
+		<tr>
+			<td style="height: 5px">
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td colSpan="4" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="30%">
+<span class="TableHeaderText">Name</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td>
+<span class="TableHeaderText">Description</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_1wuC9EWFYEDKHxif.html" class="ItemLink">CategoriaService : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_LwuC9EWFYEDKHxix.html" class="ItemLink">ChatService : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_HwuC9EWFYEDKHxi5.html" class="ItemLink">ClienteService : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_3wuC9EWFYEDKHxjB.html" class="ItemLink">DetalleReservaService : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_fwuC9EWFYEDKHxjL.html" class="ItemLink">InventarioService : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_IIuC9EWFYEDKHxjV.html" class="ItemLink">MensajeService : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_EIuC9EWFYEDKHxjd.html" class="ItemLink">NotificacionService : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_MIuC9EWFYEDKHxjp.html" class="ItemLink">ProveedorService : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_KIuC9EWFYEDKHxj9.html" class="ItemLink">RepuestoService : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_WIuC9EWFYEDKHxkR.html" class="ItemLink">ReservaService : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Package.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Package.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Package_VwuC9EWFYEDKHxie.html" class="ItemLink">services : Package</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_R33bdEWFYEDKHxER.html" class="ItemLink">Categoria2 : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_L33bdEWFYEDKHxFB.html" class="ItemLink">Chat2 : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class__33bdEWFYEDKHxFl.html" class="ItemLink">Cliente2 : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_EP3bdEWFYEDKHxF_.html" class="ItemLink">DetalleReserva2 : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_6P3bdEWFYEDKHxGn.html" class="ItemLink">Inventario2 : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_VP3bdEWFYEDKHxHX.html" class="ItemLink">Mensaje2 : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_Qv3bdEWFYEDKHxJG.html" class="ItemLink">Notificacion2 : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_Sv3bdEWFYEDKHxJy.html" class="ItemLink">Proveedor2 : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_Rv3bdEWFYEDKHxKk.html" class="ItemLink">Repuesto2 : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_dv3bdEWFYEDKHxLO.html" class="ItemLink">Reserva2 : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Class.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Class.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Class_Af3bdEWFYEDKHxL8.html" class="ItemLink">Usuario2 : Class</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Package.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Package.png'); background-repeat: no-repeat; background-size: contain;">
+					</div>
+					&nbsp; <a href="Package_IAuC9EWFYEDKHxa3.html" class="ItemLink">entity : Package</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="TableCellSpaceHolder1PxTall">
+			</td>
+		</tr>
+		<tr>
+			<td class="TableFooter">
+			</td>
+		</tr>
+	</table>
+	<div style="height: 20px">
+	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="FooterLine">
+			</td>
+		</tr>
+	</table>
+	<div class="HeaderText">
+		base de datos	</div>
+</body>
+</html>
