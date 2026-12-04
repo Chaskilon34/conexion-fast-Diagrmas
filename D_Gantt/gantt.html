@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gantt interactivo - Conexión Fast</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/frappe-gantt@0.6.1/dist/frappe-gantt.css">
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; background: #f4f6fa; color: #222; }
+  header { background: #305496; color: #fff; padding: 20px; text-align: center; }
+  nav { background: #1f3864; text-align: center; padding: 10px; }
+  nav a { color: #fff; text-decoration: none; margin: 0 8px; padding: 8px 16px; border-radius: 6px; display: inline-block; }
+  nav a.activo { background: #fff; color: #1f3864; font-weight: bold; }
+  nav a:hover:not(.activo) { background: #3f6bc0; }
+  main { max-width: 1200px; margin: 20px auto; padding: 0 16px; }
+  .caja { background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 12px; overflow-x: auto; }
+  .controles { margin: 12px 0; }
+  .controles button { padding: 8px 14px; margin-right: 6px; background: #305496; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+  .controles button:hover { background: #3f6bc0; }
+  .gantt .bar-wrapper.sprint .bar { fill: #305496; }
+  .gantt .bar-wrapper.planning .bar { fill: #7aa6e0; }
+  .gantt .bar-wrapper.diario .bar { fill: #5fb37c; }
+  .gantt .bar-wrapper.review .bar { fill: #f0a742; }
+  .gantt .bar-wrapper.retro .bar { fill: #d96b6b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Conexión Fast</h1>
+  <p>Gantt interactivo · 3/12/2026 al 29/01/2027</p>
+</header>
+<nav>
+  <a href="index.html">Versión PDF</a>
+  <a class="activo" href="gantt.html">Gantt interactivo</a>
+</nav>
+<main>
+  <div class="controles">
+    <button onclick="gantt.change_view_mode('Day')">Día</button>
+    <button onclick="gantt.change_view_mode('Week')">Semana</button>
+    <button onclick="gantt.change_view_mode('Month')">Mes</button>
+  </div>
+  <div class="caja"><svg id="gantt"></svg></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/frappe-gantt@0.6.1/dist/frappe-gantt.min.js"></script>
+<script>
+  var tareas = [
+    { id: 'S1', name: 'Sprint-1', start: '2026-12-03', end: '2026-12-17', progress: 0, custom_class: 'sprint' },
+    { id: 'S1P', name: 'Sprint Planning', start: '2026-12-03', end: '2026-12-03', progress: 0, custom_class: 'planning' },
+    { id: 'S1D', name: 'Trabajo Diario', start: '2026-12-03', end: '2026-12-16', progress: 0, dependencies: 'S1P', custom_class: 'diario' },
+    { id: 'S1R', name: 'Sprint Review', start: '2026-12-17', end: '2026-12-17', progress: 0, dependencies: 'S1D', custom_class: 'review' },
+    { id: 'S1T', name: 'Sprint Retrospective', start: '2026-12-17', end: '2026-12-17', progress: 0, dependencies: 'S1R', custom_class: 'retro' },
+
+    { id: 'S2', name: 'Sprint-2', start: '2026-12-17', end: '2026-12-31', progress: 0, custom_class: 'sprint' },
+    { id: 'S2P', name: 'Sprint Planning', start: '2026-12-17', end: '2026-12-17', progress: 0, dependencies: 'S1T', custom_class: 'planning' },
+    { id: 'S2D', name: 'Trabajo Diario', start: '2026-12-17', end: '2026-12-31', progress: 0, dependencies: 'S2P', custom_class: 'diario' },
+    { id: 'S2R', name: 'Sprint Review', start: '2026-12-31', end: '2026-12-31', progress: 0, dependencies: 'S2D', custom_class: 'review' },
+    { id: 'S2T', name: 'Sprint Retrospective', start: '2026-12-31', end: '2026-12-31', progress: 0, dependencies: 'S2R', custom_class: 'retro' },
+
+    { id: 'S3', name: 'Sprint-3', start: '2027-01-01', end: '2027-01-15', progress: 0, custom_class: 'sprint' },
+    { id: 'S3P', name: 'Sprint Planning', start: '2027-01-01', end: '2027-01-01', progress: 0, dependencies: 'S2T', custom_class: 'planning' },
+    { id: 'S3D', name: 'Trabajo Diario', start: '2027-01-01', end: '2027-01-14', progress: 0, dependencies: 'S3P', custom_class: 'diario' },
+    { id: 'S3R', name: 'Sprint Review', start: '2027-01-15', end: '2027-01-15', progress: 0, dependencies: 'S3D', custom_class: 'review' },
+    { id: 'S3T', name: 'Sprint Retrospective', start: '2027-01-15', end: '2027-01-15', progress: 0, dependencies: 'S3R', custom_class: 'retro' },
+
+    { id: 'S4', name: 'Sprint-4', start: '2027-01-15', end: '2027-01-29', progress: 0, custom_class: 'sprint' },
+    { id: 'S4P', name: 'Sprint Planning', start: '2027-01-15', end: '2027-01-15', progress: 0, dependencies: 'S3T', custom_class: 'planning' },
+    { id: 'S4D', name: 'Trabajo Diario', start: '2027-01-15', end: '2027-01-29', progress: 0, dependencies: 'S4P', custom_class: 'diario' },
+    { id: 'S4R', name: 'Sprint Review', start: '2027-01-29', end: '2027-01-29', progress: 0, dependencies: 'S4D', custom_class: 'review' },
+    { id: 'S4T', name: 'Sprint Retrospective', start: '2027-01-29', end: '2027-01-29', progress: 0, dependencies: 'S4R', custom_class: 'retro' }
+  ];
+
+  var gantt = new Gantt('#gantt', tareas, {
+    view_mode: 'Week',
+    language: 'es',
+    bar_height: 22,
+    padding: 14,
+    custom_popup_html: function (t) {
+      return '<div style="padding:8px"><b>' + t.name + '</b><br>' +
+             t._start.toLocaleDateString('es-CO') + ' al ' + t._end.toLocaleDateString('es-CO') + '</div>';
+    }
+  });
+</script>
+</body>
+</html>
